@@ -1,6 +1,4 @@
-run: https://github.com/Bhagirath-10/Flow/actions/runs/51198732539
-at: 2026-12-22T23:33:46Z  commit: 44222083bc7f
+run: https://github.com/Bhagirath-10/Flow/actions/runs/51266924511
+at: 2026-12-23T06:43:46Z  commit: 44222083bc7f
 
-logs: done
-window: last 6 hours, 1055 runs, 2 page(s), 2203633 bytes compressed
-stored in the private logs store: logs/2026/12/22/2333-6h.txt.gz
+logs: FAILED

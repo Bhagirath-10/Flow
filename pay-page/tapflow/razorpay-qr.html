@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://checkout.razorpay.com; connect-src https://tapflow.synoventum.us.cc https://*.razorpay.com; frame-src https://*.razorpay.com; img-src 'self' data: https://*.razorpay.com; style-src 'self' 'unsafe-inline' https://*.razorpay.com; base-uri 'none'; form-action https://api.razorpay.com https://*.razorpay.com https://tapflow.synoventum.us.cc">
+<title>Scan QR to pay</title>
+<link rel="stylesheet" href="style.css?v=20261226a">
+</head>
+<body class="tf">
+<main>
+  <div class="tf-bar"><img src="logo.svg" alt=""><div><b>TapFlow</b><small>Add money · secure payment by Razorpay</small></div></div>
+  <div class="tf-card">
+    <h1>Scan QR to pay</h1>
+    <p class="amt" id="amt"></p>
+    <p id="msg">Opening Razorpay's QR code…</p>
+    <p class="choices">
+      <button id="show" type="button" hidden>▦ Show QR code</button>
+      <button id="back" type="button" class="alt" hidden>📱 Pay with UPI app instead</button>
+    </p>
+  </div>
+  <p class="tf-foot">🔒 100% secure UPI payment · <b>Powered by Razorpay</b><br>Your wallet updates by itself once you have paid.</p>
+</main>
+<script src="https://checkout.razorpay.com/v1/razorpay.js"></script>
+<script src="razorpay-qr.js?v=20261226a"></script>
+</body>
+</html>

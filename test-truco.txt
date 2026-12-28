@@ -1,0 +1,13 @@
+run: https://github.com/Bhagirath-10/Flow/actions/runs/52358437103
+at: 2026-12-28T18:39:25Z  commit: b14f5d9985f3
+
+test custom: ended with FAIL lines
+
+phone1:
+PASS install space.apk
+PASS install rummyhome.apk
+PASS install app.apk
+PASS the lobby reached as a new guest (376 s)
+FAIL a Truco table entered
+
+results: stored (private), folder run-52358437103

@@ -1,0 +1,4 @@
+ref claude/gracious-pasteur-xvuoe4-e2e-play
+scenario custom
+numbers 9 1 1 30
+# skill lists

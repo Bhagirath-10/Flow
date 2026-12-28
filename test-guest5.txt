@@ -1,0 +1,14 @@
+run: https://github.com/Bhagirath-10/Flow/actions/runs/52367462437
+at: 2026-12-28T19:56:19Z  commit: eab8f7ad08c2
+
+test custom: done
+
+phone1:
+PASS install space.apk
+PASS install rummyhome.apk
+PASS install app.apk
+PASS the lobby reached as a new guest (223 s)
+PASS Teen Patti table entered with the new guest
+INFO Teen Patti: 51 hands in 30 min, balance 1.81, ended: out
+
+results: stored (private), folder run-52367462437

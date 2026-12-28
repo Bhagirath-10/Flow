@@ -1,2 +1,2 @@
-hours 58
-label since-pack1304
+hours 12
+label rummy-home-check

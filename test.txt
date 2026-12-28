@@ -1,4 +1,18 @@
-run: https://github.com/Bhagirath-10/Flow/actions/runs/52333772784
-at: 2026-12-28T16:12:13Z  commit: 613b269a342a
+run: https://github.com/Bhagirath-10/Flow/actions/runs/52334235302
+at: 2026-12-28T16:22:52Z  commit: bcd41c39b82a
 
-results: stored (private), folder run-52333772784
+test dt: ended with FAIL lines
+
+phone1:
+PASS install space.apk
+PASS install rummyhome.apk
+PASS install app.apk
+PASS the bot's classes pass Android's verifier
+PASS TapFlow Space opened once
+INFO Dragon Tiger: 0 rounds, winners kept: 0
+PASS copies opened through TapFlow Space
+PASS guest login
+FAIL Dragon Tiger: a round's result read
+FAIL copy renamed or deleted
+
+results: stored (private), folder run-52334235302

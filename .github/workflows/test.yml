@@ -10,6 +10,7 @@ name: test
 # Start: change requests/test.txt. Its lines:
 #   ref <branch>            the branch with the test's files
 #   scenario <name>         funded   Dragon Tiger first (10 new guests, 3 at a time), then Rummy with its winners
+#                           dt       Dragon Tiger alone: one new guest, one round (a quick look, about 10 minutes)
 #                           alone    Rummy, one Android, 3 copies at a time
 #                           pool     Rummy, two Androids in one pool, 2 + 2 copies
 #                           hunt     Rummy, one Android, many copies: the free seat hunted
@@ -44,7 +45,7 @@ jobs:
           f=requests/test.txt; val() { sed -n "s/^$1  *//p" $f | head -1; }
           REF=$(val ref); SCEN=$(val scenario); read -r C A G M _ <<< "$(val numbers)" || true
           echo "$REF" | grep -Eq '^[A-Za-z0-9._/-]{1,100}$' || { echo "test: no valid ref in requests/test.txt" > "$SUM"; exit 1; }
-          echo "${SCEN:=alone}" | grep -Eq '^(funded|alone|pool|hunt|poolhunt|explore|verify)$' || { echo "test: unknown scenario" > "$SUM"; exit 1; }
+          echo "${SCEN:=alone}" | grep -Eq '^(funded|dt|alone|pool|hunt|poolhunt|explore|verify)$' || { echo "test: unknown scenario" > "$SUM"; exit 1; }
           for v in "${C:-}" "${A:-}" "${G:-}" "${M:-}"; do [ -z "$v" ] || echo "$v" | grep -Eq '^[0-9]{1,3}$' || { echo "test: numbers must be numbers" > "$SUM"; exit 1; }; done
           { echo "REF=$REF"; echo "SCEN=$SCEN"; echo "RM_C=${C:-6}"; echo "RM_A=${A:-6}"; echo "RM_G=${G:-3}"; echo "RM_M=${M:-60}"; } >> "$GITHUB_ENV"
 
@@ -108,6 +109,8 @@ jobs:
             hunt) WAIT_SEC=$((RM_M * 60)) RM_COPIES=$RM_C RM_AT=$RM_A RM_GAMES=$RM_G RM_MAIN=@1 one; RC=$? ;;
             # Dragon Tiger first (the starting amounts: 10 new guests, 3 at a time), then Rummy with all its winners, 5 at a time.
             funded) WAIT_SEC=3600 RM_DT_COPIES=10 RM_DT_AT=3 RM_ACCOUNTS=kept RM_AT=5 RM_MAIN=@1 RM_GAMES=1 one; RC=$? ;;
+            # One Dragon Tiger account alone, 8 minutes at most (a quick look).
+            dt) WAIT_SEC=480 RM_DT_COPIES=1 RM_DT_AT=1 DT_ONLY=1 one; RC=$? ;;
             explore) EXPLORE=1 RM_COPIES=1 RM_AT=1 RM_MAIN=@1 one; RC=$? ;;
             verify) VERIFY_ONLY=1 one; RC=$? ;;
             *) RM_COPIES=3 RM_AT=3 RM_MAIN=@1 one; RC=$? ;;

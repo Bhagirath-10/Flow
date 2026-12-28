@@ -1,5 +1,5 @@
-run: https://github.com/Bhagirath-10/Flow/actions/runs/50258971531
-at: 2026-12-18T08:41:26Z  commit: 0e8e05681d9f
+run: https://github.com/Bhagirath-10/Flow/actions/runs/52328762319
+at: 2026-12-28T15:43:08Z  commit: 313b0c0ab42e
 
 check
 
@@ -17,19 +17,19 @@ secrets set:
   DEPLOY_HOOK_SECRET: yes
 
 private repositories (read / write) per token:
-  OLD_TOKEN -> server-code: read+write
+  OLD_TOKEN -> server-code: no
   OLD_TOKEN -> app-code: no
   OLD_TOKEN -> space-code: no
   OLD_TOKEN -> apk-archive: no
   OLD_TOKEN -> logs-store: no
-  OLD_TOKEN -> admin-code: read+write
-  NEW_TOKEN -> server-code: read+write
-  NEW_TOKEN -> app-code: read+write
-  NEW_TOKEN -> space-code: read+write
-  NEW_TOKEN -> apk-archive: read+write
-  NEW_TOKEN -> logs-store: read+write
-  NEW_TOKEN -> admin-code: read+write
+  OLD_TOKEN -> admin-code: no
+  NEW_TOKEN -> server-code: no
+  NEW_TOKEN -> app-code: no
+  NEW_TOKEN -> space-code: no
+  NEW_TOKEN -> apk-archive: no
+  NEW_TOKEN -> logs-store: no
+  NEW_TOKEN -> admin-code: no
 
-server healthz: {"ok":true,"version":"b8bb69907ea2"}
+server healthz: {"ok":true,"version":"c1115cf9efcd"}
 deploy hook (unsigned call must be refused): HTTP 401
 support logs with SUPPORT_TOKEN: HTTP 200

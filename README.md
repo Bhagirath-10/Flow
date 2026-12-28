@@ -20,3 +20,4 @@ is printed or kept in this repository.
 | `deploy` | `requests/deploy.txt` (and every 15 minutes) | asks the game server to deploy its newest code |
 | `logs` | `requests/logs.txt` (and every 6 hours) | fetches the phones' run logs into the private logs store |
 | `check` | `requests/check.txt` | which secrets are set and what the tokens reach |
+| `test` | `requests/test.txt` | tries the phone app for real on a test Android (Dragon Tiger, Rummy), with test builds that charge nothing |

@@ -1,0 +1,142 @@
+name: test
+# The phone app tried for real on a test Android (Redroid in Docker on GitHub's ARM runner): TapFlow Space, the game
+# app and TapFlow (test builds, no server: nothing is charged) installed, TapFlow started by itself with the test's
+# values, the test script watching it. Dragon Tiger and Rummy.
+#
+# The test's files (the three APKs in e2e/, scripts/test_rummy.sh) come from a branch of the private server
+# repository; the screens and logs go back there (branch <branch>-results, folder run-<run id>). Nothing of them
+# is printed or kept here: this run and the branch "status" (test.txt) show only PASS / FAIL lines.
+#
+# Start: change requests/test.txt. Its lines:
+#   ref <branch>            the branch with the test's files
+#   scenario <name>         funded   Dragon Tiger first (10 new guests, 3 at a time), then Rummy with its winners
+#                           alone    Rummy, one Android, 3 copies at a time
+#                           pool     Rummy, two Androids in one pool, 2 + 2 copies
+#                           hunt     Rummy, one Android, many copies: the free seat hunted
+#                           poolhunt Rummy, two Androids in one pool, the hunt across both
+#                           explore  no play: Rummy's screens photographed
+#                           verify   the app's classes checked by Android's verifier only
+#   numbers <copies> <at a time> <games> <minutes>      (hunt / poolhunt; default 6 6 3 60)
+on:
+  push:
+    branches: [main]
+    paths: [requests/test.txt]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: test, cancel-in-progress: true }
+jobs:
+  test:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 175
+    env:
+      PRIVATE_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
+      NEW_TOKEN: ${{ secrets.NEW_TOKEN }}
+      OLD_TOKEN: ${{ secrets.OLD_TOKEN }}
+      SUM: /tmp/flow-summary.txt
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+
+      - name: What to test
+        run: |
+          set -euo pipefail
+          f=requests/test.txt; val() { sed -n "s/^$1  *//p" $f | head -1; }
+          REF=$(val ref); SCEN=$(val scenario); read -r C A G M _ <<< "$(val numbers)" || true
+          echo "$REF" | grep -Eq '^[A-Za-z0-9._/-]{1,100}$' || { echo "test: no valid ref in requests/test.txt" > "$SUM"; exit 1; }
+          echo "${SCEN:=alone}" | grep -Eq '^(funded|alone|pool|hunt|poolhunt|explore|verify)$' || { echo "test: unknown scenario" > "$SUM"; exit 1; }
+          for v in "${C:-}" "${A:-}" "${G:-}" "${M:-}"; do [ -z "$v" ] || echo "$v" | grep -Eq '^[0-9]{1,3}$' || { echo "test: numbers must be numbers" > "$SUM"; exit 1; }; done
+          { echo "REF=$REF"; echo "SCEN=$SCEN"; echo "RM_C=${C:-6}"; echo "RM_A=${A:-6}"; echo "RM_G=${G:-3}"; echo "RM_M=${M:-60}"; } >> "$GITHUB_ENV"
+
+      - name: Private code (the test's files, and where its results go)
+        run: .github/scripts/pick.sh SERVER_REPO SRC write
+
+      - name: The test's files
+        run: |
+          set -euo pipefail
+          git clone -q --depth 1 --branch "$REF" "https://x-access-token:${SRC_TOKEN}@github.com/${SRC_REPO}.git" x 2>/dev/null \
+            || { echo "test: the branch with the test's files was not found" > "$SUM"; exit 1; }
+          rm -rf x/.git
+          for f in e2e/app.apk e2e/space.apk e2e/rummyhome.apk scripts/test_rummy.sh; do
+            [ -s "x/$f" ] || { echo "test: $f is not in the test's branch" > "$SUM"; exit 1; }
+          done
+          echo "the test's files: found"
+
+      - name: Start Android (Redroid, arm64)
+        run: |
+          set -uo pipefail
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq adb aapt "linux-modules-extra-$(uname -r)" >/dev/null 2>&1 || sudo apt-get install -y -qq adb aapt >/dev/null
+          sudo modprobe binder_linux devices="binder,hwbinder,vndbinder"
+          sudo modprobe ashmem_linux 2>/dev/null || true
+          echo "runner: $(nproc) CPUs, $(free -g | awk '/Mem/{print $2}') GB"
+          IMG="redroid/redroid:12.0.0_64only-latest"
+          docker pull -q "$IMG" >/dev/null
+          docker network create rmnet >/dev/null
+          N=1; [ "$SCEN" = pool ] && N=2; [ "$SCEN" = poolhunt ] && N=2
+          for i in $(seq 1 $N); do
+            docker run -d --name "android$i" --network rmnet --privileged --memory=$([ $N = 2 ] && echo 6g || echo 10g) -p "600$i:5555" "$IMG" \
+              androidboot.redroid_gpu_mode=guest androidboot.use_memfd=true androidboot.redroid_width=1600 androidboot.redroid_height=720 androidboot.redroid_dpi=240 >/dev/null
+          done
+          for i in $(seq 1 $N); do
+            for t in $(seq 1 84); do adb connect "localhost:600$i" >/dev/null 2>&1; [ "$(adb -s localhost:600$i shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 5; done
+            [ "$(adb -s localhost:600$i shell getprop sys.boot_completed | tr -d '\r')" = 1 ] || { echo "test: Android $i did not start" > "$SUM"; exit 1; }
+            echo "PASS Android $i booted ($(adb -s localhost:600$i shell getprop ro.build.version.release | tr -d '\r'))"
+          done
+          echo "N=$N" >> "$GITHUB_ENV"; echo "ANDROID_HOME=$RUNNER_TEMP/sdk" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/sdk/build-tools/0" && ln -sf "$(command -v aapt)" "$RUNNER_TEMP/sdk/build-tools/0/aapt"
+
+      - name: The test
+        run: |
+          set -uo pipefail
+          OUT="$RUNNER_TEMP/out"; mkdir -p "$OUT"; I=x/e2e; T=x/scripts/test_rummy.sh
+          one() { bash $T localhost:6001 $I/space.apk $I/rummyhome.apk $I/app.apk "$OUT/phone1" > "$OUT/console1.txt" 2>&1; }
+          two() { bash $T localhost:6002 $I/space.apk $I/rummyhome.apk $I/app.apk "$OUT/phone2" > "$OUT/console2.txt" 2>&1; }
+          case "$SCEN" in
+            pool)
+              PAIR="$(printf '%08d' $((RANDOM * RANDOM % 100000000)))"
+              RM_DEVICE=3 RM_PAIR="$PAIR" RM_COPIES=2 RM_AT=2 RM_MAIN=@1 one & P1=$!
+              sleep 20
+              RM_DEVICE=3 RM_PAIR="$PAIR" RM_COPIES=2 RM_AT=2 RM_MAIN="" two & P2=$!
+              wait $P1; R1=$?; wait $P2; R2=$?; RC=$(( R1 > R2 ? R1 : R2 )) ;;
+            poolhunt)
+              PAIR="$(printf '%08d' $((RANDOM * RANDOM % 100000000)))"
+              WAIT_SEC=$((RM_M * 60)) RM_DEVICE=3 RM_PAIR="$PAIR" RM_COPIES=$RM_C RM_AT=$RM_A RM_GAMES=$RM_G RM_MAIN=@1 one & P1=$!
+              sleep 20
+              WAIT_SEC=$((RM_M * 60)) RM_DEVICE=3 RM_PAIR="$PAIR" RM_COPIES=$RM_C RM_AT=$RM_A RM_GAMES=$RM_G RM_MAIN="" two & P2=$!
+              wait $P1; R1=$?; wait $P2; R2=$?; RC=$(( R1 > R2 ? R1 : R2 )) ;;
+            hunt) WAIT_SEC=$((RM_M * 60)) RM_COPIES=$RM_C RM_AT=$RM_A RM_GAMES=$RM_G RM_MAIN=@1 one; RC=$? ;;
+            # Dragon Tiger first (the starting amounts: 10 new guests, 3 at a time), then Rummy with all its winners, 5 at a time.
+            funded) WAIT_SEC=3600 RM_DT_COPIES=10 RM_DT_AT=3 RM_ACCOUNTS=kept RM_AT=5 RM_MAIN=@1 RM_GAMES=1 one; RC=$? ;;
+            explore) EXPLORE=1 RM_COPIES=1 RM_AT=1 RM_MAIN=@1 one; RC=$? ;;
+            verify) VERIFY_ONLY=1 one; RC=$? ;;
+            *) RM_COPIES=3 RM_AT=3 RM_MAIN=@1 one; RC=$? ;;
+          esac
+          { echo "test $SCEN: $([ "$RC" = 0 ] && echo done || echo "ended with FAIL lines")"; echo
+            for p in "$OUT"/phone*; do echo "$(basename "$p"):"; cat "$p/public.txt" 2>/dev/null || echo "no result"; echo; done; } > "$SUM"
+          cat "$SUM"
+          for i in $(seq 1 $N); do docker logs "android$i" > "$OUT/redroid$i.txt" 2>&1 || true; done
+          echo "RC=$RC" >> "$GITHUB_ENV"
+
+      - name: Save the results (private)
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/out" 2>/dev/null || exit 0
+          [ -n "${SRC_TOKEN:-}" ] || exit 0
+          find . -name '*.png' -size +0 | while read -r f; do (command -v convert >/dev/null && convert "$f" -resize 50% -quality 70 "${f%.png}.jpg" && rm "$f") || true; done
+          U="https://x-access-token:${SRC_TOKEN}@github.com/${SRC_REPO}.git"; D="$RUNNER_TEMP/res"
+          git clone -q --depth 1 --branch "$REF-results" "$U" "$D" 2>/dev/null || { git init -q -b "$REF-results" "$D"; git -C "$D" remote add origin "$U"; }
+          R="run-${GITHUB_RUN_ID}"; mkdir -p "$D/$R"; cp -r . "$D/$R/"
+          cd "$D" && git add -A && git -c user.name=test -c user.email=test@localhost commit -q -m "test run $GITHUB_RUN_ID" >/dev/null 2>&1
+          if git push -q origin "HEAD:$REF-results" 2>/dev/null; then echo "results: stored (private), folder $R" | tee -a "$SUM"; else echo "results: could NOT be stored" | tee -a "$SUM"; fi
+
+      - name: Status
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          [ -s "$SUM" ] || echo "test: FAILED" > "$SUM"
+          .github/scripts/status.sh test "$SUM"
+
+      - name: Fail if a check failed
+        if: env.RC != '0'
+        run: exit 1

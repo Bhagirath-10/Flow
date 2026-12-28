@@ -1,2 +1,2 @@
-hours 12
-label rummy-home-check
+hours 168
+label week

@@ -35,7 +35,9 @@ jobs:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
       - name: Private logs store
-        run: .github/scripts/pick.sh LOGS_REPO LOGS write
+        run: |
+          # (No token opens the logs store, 23-28 Dec: the private server repository takes them meanwhile, same branch name.)
+          .github/scripts/pick.sh LOGS_REPO LOGS write || .github/scripts/pick.sh SERVER_REPO LOGS write
 
       - name: Fetch (never printed)
         env:

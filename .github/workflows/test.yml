@@ -89,7 +89,7 @@ jobs:
 
       - name: The test
         run: |
-          set -uo pipefail
+          set +e; set -uo pipefail   # a test that ends with FAIL lines is reported below, not a stopped step
           OUT="$RUNNER_TEMP/out"; mkdir -p "$OUT"; I=x/e2e; T=x/scripts/test_rummy.sh
           one() { bash $T localhost:6001 $I/space.apk $I/rummyhome.apk $I/app.apk "$OUT/phone1" > "$OUT/console1.txt" 2>&1; }
           two() { bash $T localhost:6002 $I/space.apk $I/rummyhome.apk $I/app.apk "$OUT/phone2" > "$OUT/console2.txt" 2>&1; }

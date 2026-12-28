@@ -1,5 +1,5 @@
-run: https://github.com/Bhagirath-10/Flow/actions/runs/52328762319
-at: 2026-12-28T15:43:08Z  commit: 313b0c0ab42e
+run: https://github.com/Bhagirath-10/Flow/actions/runs/52332341635
+at: 2026-12-28T16:03:20Z  commit: 1ea6be914b68
 
 check
 
@@ -17,12 +17,12 @@ secrets set:
   DEPLOY_HOOK_SECRET: yes
 
 private repositories (read / write) per token:
-  OLD_TOKEN -> server-code: no
+  OLD_TOKEN -> server-code: read+write
   OLD_TOKEN -> app-code: no
   OLD_TOKEN -> space-code: no
   OLD_TOKEN -> apk-archive: no
   OLD_TOKEN -> logs-store: no
-  OLD_TOKEN -> admin-code: no
+  OLD_TOKEN -> admin-code: read+write
   NEW_TOKEN -> server-code: no
   NEW_TOKEN -> app-code: no
   NEW_TOKEN -> space-code: no

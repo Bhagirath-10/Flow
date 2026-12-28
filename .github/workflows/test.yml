@@ -19,15 +19,19 @@ name: test
 #                           poolhunt Rummy, two Androids in one pool, the hunt across both
 #                           explore  no play: Rummy's screens photographed
 #                           verify   the app's classes checked by Android's verifier only
+#                           custom   the branch's own scripts/custom.sh (same five arguments as the test script)
 #   numbers <copies> <at a time> <games> <minutes>      (hunt / poolhunt; default 6 6 3 60)
+# Another request file (requests/test-<name>.txt) starts its own test beside the others; its result is
+# status/test-<name>.txt.
 on:
   push:
     branches: [main]
-    paths: [requests/test.txt]
+    paths: ["requests/test*.txt"]
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: { group: test, cancel-in-progress: true }
+# Several tests may run at the same time: one per request file (requests/test.txt, requests/test-a.txt, ...).
+concurrency: { group: "test-${{ github.run_id }}", cancel-in-progress: false }
 jobs:
   test:
     runs-on: ubuntu-24.04-arm
@@ -39,15 +43,18 @@ jobs:
       SUM: /tmp/flow-summary.txt
     steps:
       - uses: actions/checkout@v4
-        with: { persist-credentials: false }
+        with: { persist-credentials: false, fetch-depth: 2 }
 
       - name: What to test
         run: |
           set -euo pipefail
-          f=requests/test.txt; val() { sed -n "s/^$1  *//p" $f | head -1; }
+          # The request file this push changed (requests/test.txt when none is told).
+          f=$(git diff --name-only HEAD~1 HEAD -- 'requests/test*.txt' 2>/dev/null | grep -E '^requests/test[a-z0-9-]*\.txt$' | head -1 || true); f=${f:-requests/test.txt}
+          echo "NAME=$(basename "$f" .txt)" >> "$GITHUB_ENV"
+          val() { sed -n "s/^$1  *//p" $f | head -1; }
           REF=$(val ref); SCEN=$(val scenario); read -r C A G M _ <<< "$(val numbers)" || true
           echo "$REF" | grep -Eq '^[A-Za-z0-9._/-]{1,100}$' || { echo "test: no valid ref in requests/test.txt" > "$SUM"; exit 1; }
-          echo "${SCEN:=alone}" | grep -Eq '^(funded|dt|av|lobby|tile|alone|pool|hunt|poolhunt|explore|verify)$' || { echo "test: unknown scenario" > "$SUM"; exit 1; }
+          echo "${SCEN:=alone}" | grep -Eq '^(funded|dt|av|lobby|tile|custom|alone|pool|hunt|poolhunt|explore|verify)$' || { echo "test: unknown scenario" > "$SUM"; exit 1; }
           for v in "${C:-}" "${A:-}" "${G:-}" "${M:-}"; do [ -z "$v" ] || echo "$v" | grep -Eq '^[0-9]{1,3}$' || { echo "test: numbers must be numbers" > "$SUM"; exit 1; }; done
           { echo "REF=$REF"; echo "SCEN=$SCEN"; echo "RM_C=${C:-6}"; echo "RM_A=${A:-6}"; echo "RM_G=${G:-3}"; echo "RM_M=${M:-60}"; } >> "$GITHUB_ENV"
 
@@ -121,6 +128,8 @@ jobs:
             tile) LOBBY_LOOK=1 LOBBY_TILE="866 500 jili" one; RC=$? ;;
             explore) EXPLORE=1 RM_COPIES=1 RM_AT=1 RM_MAIN=@1 one; RC=$? ;;
             verify) VERIFY_ONLY=1 one; RC=$? ;;
+            # The test branch's own script (scripts/custom.sh), with the same five arguments as the test script.
+            custom) bash x/scripts/custom.sh localhost:6001 $I/space.apk $I/rummyhome.apk $I/app.apk "$OUT/phone1" > "$OUT/console1.txt" 2>&1; RC=$? ;;
             *) RM_COPIES=3 RM_AT=3 RM_MAIN=@1 one; RC=$? ;;
           esac
           { echo "test $SCEN: $([ "$RC" = 0 ] && echo done || echo "ended with FAIL lines")"; echo
@@ -135,18 +144,25 @@ jobs:
           cd "$RUNNER_TEMP/out" 2>/dev/null || exit 0
           [ -n "${SRC_TOKEN:-}" ] || exit 0
           find . -name '*.png' -size +0 | while read -r f; do (command -v convert >/dev/null && convert "$f" -resize 50% -quality 70 "${f%.png}.jpg" && rm "$f") || true; done
-          U="https://x-access-token:${SRC_TOKEN}@github.com/${SRC_REPO}.git"; D="$RUNNER_TEMP/res"
-          git clone -q --depth 1 --branch "$REF-results" "$U" "$D" 2>/dev/null || { git init -q -b "$REF-results" "$D"; git -C "$D" remote add origin "$U"; }
-          R="run-${GITHUB_RUN_ID}"; mkdir -p "$D/$R"; cp -r . "$D/$R/"
-          cd "$D" && git add -A && git -c user.name=test -c user.email=test@localhost commit -q -m "test run $GITHUB_RUN_ID" >/dev/null 2>&1
-          if git push -q origin "HEAD:$REF-results" 2>/dev/null; then echo "results: stored (private), folder $R" | tee -a "$SUM"; else echo "results: could NOT be stored" | tee -a "$SUM"; fi
+          # (No file over 90 MB: the store refuses them.)
+          find . -type f -size +90M -exec sh -c 'echo "left out (over 90 MB): $1" >> left-out.txt; rm -f "$1"' _ {} \;
+          U="https://x-access-token:${SRC_TOKEN}@github.com/${SRC_REPO}.git"; D="$RUNNER_TEMP/res"; R="run-${GITHUB_RUN_ID}"; OK=0
+          for TRY in 1 2 3 4; do
+            rm -rf "$D"
+            git clone -q --depth 1 --branch "$REF-results" "$U" "$D" 2>/dev/null || { git init -q -b "$REF-results" "$D"; git -C "$D" remote add origin "$U"; }
+            mkdir -p "$D/$R"; cp -r . "$D/$R/"
+            git -C "$D" add -A && git -C "$D" -c user.name=test -c user.email=test@localhost commit -q -m "test run $GITHUB_RUN_ID" >/dev/null 2>&1
+            if git -C "$D" push -q origin "HEAD:$REF-results" 2>/dev/null; then OK=1; break; fi
+            sleep $((TRY * 7))
+          done
+          if [ "$OK" = 1 ]; then echo "results: stored (private), folder $R" | tee -a "$SUM"; else echo "results: could NOT be stored" | tee -a "$SUM"; fi
 
       - name: Status
         if: always()
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           [ -s "$SUM" ] || echo "test: FAILED" > "$SUM"
-          .github/scripts/status.sh test "$SUM"
+          .github/scripts/status.sh "${NAME:-test}" "$SUM"
 
       - name: Fail if a check failed
         if: env.RC != '0'

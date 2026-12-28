@@ -1,3 +1,2 @@
 ref claude/gracious-pasteur-xvuoe4-e2e-tapflow
-scenario dt
-# again: TapFlow Space test build without the status server
+scenario av

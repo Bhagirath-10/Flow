@@ -47,7 +47,7 @@ jobs:
           f=requests/test.txt; val() { sed -n "s/^$1  *//p" $f | head -1; }
           REF=$(val ref); SCEN=$(val scenario); read -r C A G M _ <<< "$(val numbers)" || true
           echo "$REF" | grep -Eq '^[A-Za-z0-9._/-]{1,100}$' || { echo "test: no valid ref in requests/test.txt" > "$SUM"; exit 1; }
-          echo "${SCEN:=alone}" | grep -Eq '^(funded|dt|av|lobby|alone|pool|hunt|poolhunt|explore|verify)$' || { echo "test: unknown scenario" > "$SUM"; exit 1; }
+          echo "${SCEN:=alone}" | grep -Eq '^(funded|dt|av|lobby|tile|alone|pool|hunt|poolhunt|explore|verify)$' || { echo "test: unknown scenario" > "$SUM"; exit 1; }
           for v in "${C:-}" "${A:-}" "${G:-}" "${M:-}"; do [ -z "$v" ] || echo "$v" | grep -Eq '^[0-9]{1,3}$' || { echo "test: numbers must be numbers" > "$SUM"; exit 1; }; done
           { echo "REF=$REF"; echo "SCEN=$SCEN"; echo "RM_C=${C:-6}"; echo "RM_A=${A:-6}"; echo "RM_G=${G:-3}"; echo "RM_M=${M:-60}"; } >> "$GITHUB_ENV"
 
@@ -117,6 +117,8 @@ jobs:
             av) WAIT_SEC=780 AV_ONLY=1 one; RC=$? ;;
             # No play: a new guest's lobby and its own buttons photographed.
             lobby) LOBBY_LOOK=1 one; RC=$? ;;
+            # No play: one game tile of the lobby opened as a new guest and photographed (JILI's slots).
+            tile) LOBBY_LOOK=1 LOBBY_TILE="866 500 jili" one; RC=$? ;;
             explore) EXPLORE=1 RM_COPIES=1 RM_AT=1 RM_MAIN=@1 one; RC=$? ;;
             verify) VERIFY_ONLY=1 one; RC=$? ;;
             *) RM_COPIES=3 RM_AT=3 RM_MAIN=@1 one; RC=$? ;;

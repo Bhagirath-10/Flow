@@ -1,0 +1,16 @@
+run: https://github.com/Bhagirath-10/Flow/actions/runs/52356430738
+at: 2026-12-28T18:29:37Z  commit: c80215bbf480
+
+test custom: ended with FAIL lines
+
+phone1:
+PASS install space.apk
+PASS install rummyhome.apk
+PASS install app.apk
+PASS the lobby reached as a new guest (209 s)
+PASS Teen Patti table entered with the new guest
+INFO Teen Patti: 5 hands in 4 min, balance 12.16, ended: goal
+PASS back in the lobby with INR 10 or more
+FAIL Dragon Tiger took a 5 chip from this guest
+
+results: stored (private), folder run-52356430738

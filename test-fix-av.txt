@@ -1,0 +1,18 @@
+run: https://github.com/Bhagirath-10/Flow/actions/runs/52348013207
+at: 2026-12-28T17:37:24Z  commit: 1bb7819bd9f5
+
+test av: ended with FAIL lines
+
+phone1:
+PASS install space.apk
+PASS install rummyhome.apk
+PASS install app.apk
+PASS the bot's classes pass Android's verifier
+PASS Aviator turned on for the test
+PASS TapFlow Space opened once
+PASS copies opened through TapFlow Space
+PASS guest login
+FAIL Aviator: a bet placed
+INFO       1 RESULT: balance_low
+
+results: stored (private), folder run-52348013207

@@ -1,0 +1,20 @@
+run: https://github.com/Bhagirath-10/Flow/actions/runs/52356690642
+at: 2026-12-28T18:28:30Z  commit: f14f5c5f40cd
+
+test custom: done
+
+phone1:
+PASS install space.apk
+PASS install rummyhome.apk
+PASS install app.apk
+PASS the lobby reached as a new guest (222 s)
+INFO rummy: its table list read
+INFO variation: its table list read
+INFO tencards: its table list read
+INFO poker: its table list read
+INFO ludo: not opened
+INFO andarbahargo: refused at the door
+INFO truco: its table list read
+INFO fishing: its table list read
+
+results: stored (private), folder run-52356690642

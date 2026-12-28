@@ -1,0 +1,13 @@
+run: https://github.com/Bhagirath-10/Flow/actions/runs/52352934486
+at: 2026-12-28T18:18:53Z  commit: 303d5c0e711f
+
+test custom: done
+
+phone1:
+PASS install space.apk
+PASS install rummyhome.apk
+PASS install app.apk
+PASS the lobby reached as a new guest (182 s)
+INFO live look: 2 lines of steps done in 957 s
+
+results: stored (private), folder run-52352934486

@@ -1,2 +1,2 @@
-hours 1
-label dt1309b
+hours 2
+label tp1310

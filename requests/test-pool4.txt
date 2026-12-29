@@ -1,0 +1,4 @@
+ref claude/gracious-pasteur-xvuoe4-e2e-tp
+scenario custom
+numbers 8 1 2 100
+# as a pool

@@ -1,0 +1,27 @@
+run: https://github.com/Bhagirath-10/Flow/actions/runs/52588081448
+at: 2026-12-29T19:14:20Z  commit: c2e706c13649
+
+test custom: done
+
+phone1:
+PASS install space.apk
+PASS install rummyhome.apk
+PASS install app.apk
+PASS the bot's classes pass Android's verifier
+PASS the game's minimum set for the test
+PASS TapFlow Space opened once
+INFO Dragon Tiger: 2 rounds, winners kept: 1
+PASS copies opened through TapFlow Space
+PASS guest login
+INFO Teen Patti ended: enough, 29 hands, INR 8 -> 11.43
+INFO Teen Patti ended: enough, 3 hands, INR 8 -> 10.56
+INFO Teen Patti ended: enough, 2 hands, INR 8 -> 10.57
+PASS Teen Patti: a hand played
+PASS Dragon Tiger: a round's result read
+PASS copy renamed or deleted
+INFO       3 RESULT: max_rounds
+INFO       1 RESULT: stalled
+INFO       2 Round 1 result: lose
+INFO       1 Round 1 result: win
+
+results: stored (private), folder run-52588081448

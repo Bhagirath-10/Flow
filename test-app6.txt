@@ -1,0 +1,28 @@
+run: https://github.com/Bhagirath-10/Flow/actions/runs/52567294094
+at: 2026-12-29T17:25:41Z  commit: 93abbb52cbb7
+
+test custom: ended with FAIL lines
+
+phone1:
+PASS install space.apk
+PASS install rummyhome.apk
+PASS install app.apk
+PASS the bot's classes pass Android's verifier
+PASS the game's minimum set for the test
+PASS TapFlow Space opened once
+INFO Dragon Tiger: 2 rounds, winners kept: 1
+PASS copies opened through TapFlow Space
+PASS guest login
+INFO Teen Patti ended: enough, 11 hands, INR 8 -> 10.94
+INFO Teen Patti ended: enough, 16 hands, INR 8 -> 11.23
+INFO Teen Patti ended: its table was not reached, 0 hands, INR 8 -> 8; the lobby was not reached
+INFO Teen Patti ended: enough, 0 hands, INR 8 -> 11.13
+FAIL Teen Patti: a hand played
+PASS Dragon Tiger: a round's result read
+PASS copy renamed or deleted
+INFO       3 RESULT: max_rounds
+INFO       1 RESULT: stalled
+INFO       1 Round 1 result: tie
+INFO       2 Round 1 result: win
+
+results: stored (private), folder run-52567294094

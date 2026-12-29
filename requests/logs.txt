@@ -1,2 +1,2 @@
-hours 168
-label week
+hours 3
+label t1309

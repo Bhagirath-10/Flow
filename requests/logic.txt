@@ -3,3 +3,4 @@ version 1309
 all 0
 from server
 canary 4
+# code: the full snapshot

@@ -1,0 +1,4 @@
+ref claude/gracious-pasteur-xvuoe4-e2e-tp
+scenario custom
+numbers 3 1 3 60
+# alone, three at a time, again

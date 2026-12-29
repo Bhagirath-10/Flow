@@ -9,6 +9,9 @@ name: logic
 #   ref <branch or commit of TapFlow's private code>
 #   version <pack number>          above every pack before it
 #   all 0 | 1                      1: given to every phone at once (else the canary phones only)
+#   from app | server              where the code is (default app; server: a branch of the private server repository,
+#                                  while no token opens the app's)
+#   canary <n>                     only with at most n canary users now (default: any): else nothing is built
 on:
   push:
     branches: [main]
@@ -40,14 +43,31 @@ jobs:
           echo "$REF" | grep -Eq '^[A-Za-z0-9._/-]{1,120}$' || { echo "::error::bad ref"; exit 1; }
           echo "$V" | grep -Eq '^[0-9]{4,6}$' || { echo "::error::bad version"; exit 1; }
           case "${ALL:-0}" in 0|1) ;; *) echo "::error::all must be 0 or 1"; exit 1;; esac
-          { echo "ref=$REF"; echo "version=$V"; echo "all=${ALL:-0}"; } >> "$GITHUB_OUTPUT"
+          FROM=$(sed -n 's/^from  *//p' $f | head -1); CAN=$(sed -n 's/^canary  *//p' $f | head -1)
+          case "${FROM:-app}" in app) L=APP_REPO;; server) L=SERVER_REPO;; *) echo "::error::from must be app or server"; exit 1;; esac
+          case "$CAN" in *[!0-9]*) echo "::error::canary must be a number"; exit 1;; esac
+          { echo "ref=$REF"; echo "version=$V"; echo "all=${ALL:-0}"; echo "src=$L"; echo "canary=$CAN"; } >> "$GITHUB_OUTPUT"
           printf 'logic pack v%s (all=%s): started\n' "$V" "${ALL:-0}" > "$SUM"
 
       - name: Private repositories
+        env: { FROM: "${{ steps.req.outputs.src }}" }
         run: |
           set -euo pipefail
-          .github/scripts/pick.sh APP_REPO SRC
-          .github/scripts/pick.sh LOGS_REPO LOGS write
+          .github/scripts/pick.sh "$FROM" SRC
+          # (No token opens the logs store since 23 Dec: the private server repository takes them, as in logs.yml.)
+          .github/scripts/pick.sh LOGS_REPO LOGS write || .github/scripts/pick.sh SERVER_REPO LOGS write
+
+      # Who would run it: only the count is printed, the ids go to the private logs. (An empty change answers the state.)
+      - name: The canary phones now
+        env: { TOKEN: "${{ secrets.LOGIC_UPLOAD_TOKEN }}", MAX: "${{ steps.req.outputs.canary }}" }
+        run: |
+          set -euo pipefail
+          curl -fsS -m 60 -o "$RUNNER_TEMP/state.json" -X PUT "$BACKEND_URL/api/v1/app/logic/state" \
+            -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" --data '{}' || { echo "the server did not answer about its packs" >> "$SUM"; exit 1; }
+          N=$(jq -r '.canary.users | length' "$RUNNER_TEMP/state.json")
+          echo "now: everyone v$(jq -r .all "$RUNNER_TEMP/state.json"), canary v$(jq -r .canary.version "$RUNNER_TEMP/state.json") for $N user(s)" | tee -a "$SUM"
+          .github/scripts/private-log.sh "$RUNNER_TEMP/state.json" canary > /dev/null
+          if [ -n "$MAX" ] && [ "$N" -gt "$MAX" ]; then echo "more than $MAX canary user(s): nothing built, nothing uploaded" | tee -a "$SUM"; exit 1; fi
 
       - name: Private code at the ref
         env: { REF: "${{ steps.req.outputs.ref }}" }

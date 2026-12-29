@@ -1,2 +1,2 @@
-hours 3
-label t1309b
+hours 2
+label t1309c

@@ -1,2 +1,4 @@
-hours 2
-label tp1317
+hours 168
+game dragon_tiger
+find Round 1: bet
+label dtbets

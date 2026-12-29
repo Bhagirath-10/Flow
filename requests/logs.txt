@@ -1,2 +1,2 @@
-hours 6
-label tp1312
+hours 3
+label tp1313

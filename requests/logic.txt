@@ -2,4 +2,4 @@ ref claude/gracious-pasteur-xvuoe4-app
 version 1309
 all 0
 from server
-canary 0
+canary 4

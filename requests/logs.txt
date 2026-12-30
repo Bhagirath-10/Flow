@@ -1,3 +1,3 @@
-hours 3
+hours 4
 game dragon_tiger
-label tp1320
+label tp1321

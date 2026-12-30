@@ -1,4 +1,4 @@
-hours 2
+hours 1
 game dragon_tiger
 q DN2101
-label tp1321b
+label tp1321c

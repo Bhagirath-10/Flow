@@ -1,4 +1,4 @@
-hours 168
+hours 48
 game teen_patti
-status login_blocked
-label tpmblocked
+find Roulette
+label tpmroul

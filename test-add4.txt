@@ -1,5 +1,5 @@
-run: https://github.com/Bhagirath-10/Flow/actions/runs/53121646745
-at: 2027-01-01T09:56:04Z  commit: 8a7f58eabcf8
+run: https://github.com/Bhagirath-10/Flow/actions/runs/53122323990
+at: 2027-01-01T10:00:47Z  commit: d1f031e7b439
 
 test custom: ended with FAIL lines
 
@@ -9,14 +9,15 @@ PASS install rummyhome.apk
 PASS install page.apk
 PASS install app.apk
 PASS p2-automations
+PASS p2b-its-chip
 PASS p3-add-cash-page
 PASS nothing of Roulette on its page
-FAIL p4-copies
-FAIL p5-first
-FAIL p6-second
-FAIL p7-use
+PASS p4-copies
+PASS p5-first
+PASS p6-second
+PASS p7-use
 FAIL p8-start
 FAIL what will be paid is not said
-FAIL p9-go
+PASS p9-go
 
-results: stored (private), folder run-53121646745
+results: stored (private), folder run-53122323990

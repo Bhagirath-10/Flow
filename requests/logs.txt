@@ -1,2 +1,2 @@
 hours 1
-label addcash5
+label addcash6

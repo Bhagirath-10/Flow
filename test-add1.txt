@@ -1,5 +1,5 @@
-run: https://github.com/Bhagirath-10/Flow/actions/runs/53170255738
-at: 2027-01-01T17:12:57Z  commit: c4910facf392
+run: https://github.com/Bhagirath-10/Flow/actions/runs/53171973655
+at: 2027-01-01T17:26:55Z  commit: a63fedf1bcb1
 
 test custom: done
 
@@ -15,12 +15,13 @@ PASS case 4 (wrong, 39.10): cash_no_page
 PASS case 5 (vip, 685.18): cash_claimed
 PASS case 6 (unpaid, 39.20): cash_not_paid
 PASS the copy paid is renamed to its new amount
-PASS 39.59 brought to 39.30 or less before its payment
+PASS 39.59 brought to 39.29 or less before its payment
 PASS 38.87: INR 50 made up with the claim
 PASS 685.18: its gift claimed, renamed, nothing played
 PASS UPI-BY only where UPI-VIP is not offered
 PASS the other page shared as its QR
+PASS several QRs made before the first is shown
 PASS a QR for four copies, none for the wrong amount or the fuller copy
 INFO paid by the stand-in: 3
 
-results: stored (private), folder run-53170255738
+results: stored (private), folder run-53171973655

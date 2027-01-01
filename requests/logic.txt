@@ -1,6 +1,6 @@
-ref claude/gracious-pasteur-xvuoe4-app
-version 1321
+ref 7561707bff8be0f37c0644dc60effa3be72f6bee
+version 1322
 all 0
 from server
 canary 4
-# code: the full snapshot, a286530abb70
+# code: the full snapshot, 7561707bff8b

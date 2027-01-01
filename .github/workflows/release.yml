@@ -9,6 +9,9 @@ name: release
 #   ref <branch or commit of the app's private code>
 #   version <name> <code>          e.g. version 2.3.2 20302 / version 1.3.2 10302
 #   min <code>                     (TapFlow Space only, optional) the lowest version still allowed (space-latest.json)
+#   from app | server              (TapFlow only, default app) server: a branch of the private server repository
+#   to all | test                  (TapFlow only, default all) test: a pre-release "test-v<name>" that no phone is
+#                                  offered (the server and the apps read only "phone-v..."); installed by its link
 #
 # Where the phones look:
 #   TapFlow       the game server reads the newest "phone-v<name>" release (asset TapFlow-<name>.apk);
@@ -44,7 +47,11 @@ jobs:
           APP=$(sed -n 's/^app  *//p' $f | head -1); REF=$(sed -n 's/^ref  *//p' $f | head -1)
           read -r NAME CODE <<< "$(sed -n 's/^version  *//p' $f | head -1)"
           MIN=$(sed -n 's/^min  *//p' $f | head -1)
+          FROM=$(sed -n 's/^from  *//p' $f | head -1); TO=$(sed -n 's/^to  *//p' $f | head -1)
           case "$APP" in tapflow|space) ;; *) echo "::error::app must be tapflow or space"; exit 1;; esac
+          case "${FROM:-app}" in app|server) ;; *) echo "::error::from must be app or server"; exit 1;; esac
+          case "${TO:-all}" in all|test) ;; *) echo "::error::to must be all or test"; exit 1;; esac
+          [ "$APP" = tapflow ] || [ "${FROM:-app}${TO:-all}" = appall ] || { echo "::error::from and to are for TapFlow only"; exit 1; }
           echo "$REF" | grep -Eq '^[A-Za-z0-9._/-]{1,120}$' || { echo "::error::bad ref"; exit 1; }
           echo "$NAME" | grep -Eq '^[0-9]{1,2}\.[0-9]{1,2}\.[0-9]{1,2}$' || { echo "::error::bad version name"; exit 1; }
           IFS=. read -r A B C <<< "$NAME"
@@ -52,22 +59,24 @@ jobs:
           else WANT=$((A * 10000 + B * 100 + C)); fi
           [ "$CODE" = "$WANT" ] || { echo "::error::version code $CODE does not match $NAME (expected $WANT)"; exit 1; }
           [ -z "$MIN" ] || echo "$MIN" | grep -Eq '^[0-9]{1,9}$' || { echo "::error::bad min"; exit 1; }
-          { echo "app=$APP"; echo "ref=$REF"; echo "name=$NAME"; echo "code=$CODE"; echo "min=$MIN"; } >> "$GITHUB_OUTPUT"
+          { echo "app=$APP"; echo "ref=$REF"; echo "name=$NAME"; echo "code=$CODE"; echo "min=$MIN"; echo "from=${FROM:-app}"; echo "to=${TO:-all}"; } >> "$GITHUB_OUTPUT"
+          if [ "${TO:-all}" = test ]; then P=test-v; T=" (test)"; else P=phone-v; T=""; fi
           if [ "$APP" = tapflow ]; then
-            { echo "tag=phone-v$NAME"; echo "title=TapFlow $NAME"; echo "file=TapFlow-$NAME.apk"; echo "stable=TapFlow.apk"
-              echo "pkg=com.tapflow.app"; echo "cert=ec89645648bcf8886f747294e17c5aa8dbca63c75d543c4517daedea7bbf1935"; echo "prefix=phone-v"; } >> "$GITHUB_OUTPUT"
+            { echo "tag=$P$NAME"; echo "title=TapFlow $NAME$T"; echo "file=TapFlow-$NAME.apk"; echo "stable=TapFlow.apk"
+              echo "pkg=com.tapflow.app"; echo "cert=ec89645648bcf8886f747294e17c5aa8dbca63c75d543c4517daedea7bbf1935"; echo "prefix=$P"; } >> "$GITHUB_OUTPUT"
           else
             { echo "tag=space-v$NAME"; echo "title=TapFlow Space $NAME"; echo "file=TapFlow-Space-$NAME.apk"; echo "stable=TapFlow-Space.apk"
               echo "pkg=com.tapflow.space"; echo "cert=2c5346c5b2b79ef2a380059af3c192b1e79dfc15ed333e3d27ff44da9b8762fb"; echo "prefix=space-v"; } >> "$GITHUB_OUTPUT"
           fi
-          printf 'release %s %s (%s): started\n' "$APP" "$NAME" "$CODE" > "$SUM"
+          printf 'release %s %s (%s), to %s: started\n' "$APP" "$NAME" "$CODE" "${TO:-all}" > "$SUM"
 
       - name: Private repositories
         run: |
           set -euo pipefail
-          if [ "${{ steps.req.outputs.app }}" = tapflow ]; then .github/scripts/pick.sh APP_REPO SRC; else .github/scripts/pick.sh SPACE_REPO SRC; fi
-          .github/scripts/pick.sh ARCHIVE_REPO ARCHIVE write
-          .github/scripts/pick.sh LOGS_REPO LOGS write
+          if [ "${{ steps.req.outputs.app }}" = tapflow ]; then .github/scripts/pick.sh "${{ steps.req.outputs.from == 'server' && 'SERVER_REPO' || 'APP_REPO' }}" SRC; else .github/scripts/pick.sh SPACE_REPO SRC; fi
+          # (A test release moves nothing to the archive.)
+          [ "${{ steps.req.outputs.to }}" = test ] || .github/scripts/pick.sh ARCHIVE_REPO ARCHIVE write
+          .github/scripts/pick.sh LOGS_REPO LOGS write || .github/scripts/pick.sh SERVER_REPO LOGS write
 
       - name: Private code at the ref
         env: { REF: "${{ steps.req.outputs.ref }}" }
@@ -83,6 +92,25 @@ jobs:
         with: { distribution: temurin, java-version: "${{ steps.req.outputs.app == 'space' && '21' || '17' }}" }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.14.3" }
+
+      # The screen tests' Android runtimes (Robolectric 4.14.1: Android 14 and 15). Maven Central answers 429 to
+      # these large files from shared runners, so Robolectric's own download fails the tests: they are put where it
+      # looks first (the local Maven repository), from Google's mirror of Maven Central, checked by their sha512.
+      - name: Android runtimes for the screen tests
+        if: steps.req.outputs.app == 'tapflow'
+        run: |
+          set -euo pipefail
+          M=https://maven-central.storage-download.googleapis.com/maven2/org/robolectric/android-all-instrumented
+          for V in 14-robolectric-10818077-i7 15-robolectric-12650502-i7; do
+            D="$HOME/.m2/repository/org/robolectric/android-all-instrumented/$V"; mkdir -p "$D"
+            for X in pom jar; do
+              F="$D/android-all-instrumented-$V.$X"
+              curl -fsSL --retry 5 --retry-delay 15 --retry-all-errors -o "$F.sha512" "$M/$V/android-all-instrumented-$V.$X.sha512"
+              curl -fsSL --retry 5 --retry-delay 15 --retry-all-errors -o "$F" "$M/$V/android-all-instrumented-$V.$X"
+              [ "$(sha512sum "$F" | cut -d' ' -f1)" = "$(tr -d ' \n' < "$F.sha512")" ] || { echo "::error::$V.$X: wrong sha512"; exit 1; }
+            done
+          done
+          echo "screen tests' Android runtimes: fetched and checked" | tee -a "$SUM"
 
       - name: Signing key
         env:
@@ -164,12 +192,20 @@ jobs:
           NAME: ${{ steps.req.outputs.name }}
           CODE: ${{ steps.req.outputs.code }}
           MIN: ${{ steps.req.outputs.min }}
+          TO: ${{ steps.req.outputs.to }}
         run: |
           set -euo pipefail
           D="$RUNNER_TEMP/pub"; mkdir "$D"; cp "$RUNNER_TEMP/app.apk" "$D/$FILE"
           SHA="$(sha256sum "$D/$FILE" | cut -c1-64)"; SIZE="$(stat -c %s "$D/$FILE")"
           (cd "$D" && sha256sum "$FILE" > SHA256SUMS)
           if gh release view "$TAG" >/dev/null 2>&1; then echo "::error::$TAG is already published"; echo "publish: $TAG already exists" >> "$SUM"; exit 1; fi
+          if [ "$TO" = test ]; then
+            case "$TAG" in test-v*) ;; *) echo "::error::not a test tag: $TAG"; exit 1;; esac
+            gh release create "$TAG" --title "$TITLE" --notes "TapFlow $NAME ($CODE) for the test phones." --prerelease --latest=false "$D/$FILE" "$D/SHA256SUMS"
+            echo "published for the test phones only: $TAG ($FILE)" | tee -a "$SUM"
+            echo "link: https://github.com/${GITHUB_REPOSITORY}/releases/download/$TAG/$FILE" | tee -a "$SUM"
+            sed -i '1s/: started$/: done/' "$SUM"; exit 0
+          fi
           if [ "$APP" = tapflow ]; then
             cp "$D/$FILE" "$D/$STABLE"
             gh release create "$TAG" --title "$TITLE" --notes "TapFlow $NAME ($CODE). Download: TapFlow.apk" --latest "$D/$FILE" "$D/$STABLE" "$D/SHA256SUMS"
@@ -189,6 +225,7 @@ jobs:
           echo "stable link: https://github.com/${GITHUB_REPOSITORY}/releases/$([ "$APP" = tapflow ] && echo latest/download || echo download/APK)/$STABLE" | tee -a "$SUM"
 
       - name: Older releases of this app to the private archive
+        if: steps.req.outputs.to == 'all'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.req.outputs.tag }}

@@ -1,25 +1,26 @@
-run: https://github.com/Bhagirath-10/Flow/actions/runs/53099738167
-at: 2027-01-01T06:31:34Z  commit: 5fd866b768ff
+run: https://github.com/Bhagirath-10/Flow/actions/runs/53103236706
+at: 2027-01-01T07:19:32Z  commit: 2984466979bb
 
 test custom: ended with FAIL lines
 
 phone1:
 PASS install space.apk
 PASS install rummyhome.apk
+PASS install page.apk
 PASS install app.apk
-FAIL case 1 (vip, 39.59): cash_no_page, not cash_added
-FAIL case 2 (late, 38.87): cash_no_page, not cash_added
-FAIL case 3 (by, 39.25): cash_no_page, not cash_added
-PASS case 4 (wrong, 39.10): cash_no_page
-PASS case 5 (vip, 685.18): cash_too_much
-FAIL case 6 (unpaid, 39.20): cash_no_page, not cash_not_paid
-FAIL 39.59 brought to 39.30 or less before its payment
-FAIL the copy paid is renamed to its new amount
-FAIL 38.87: INR 50 made up with the claim
+PASS case 1 (vip, 39.59): cash_added
+PASS case 2 (late, 38.87): cash_added
+PASS case 3 (by, 39.25): cash_added
+FAIL case 4 (wrong, 39.10): lobby_not_reached, not cash_no_page
+FAIL case 5 (vip, 685.18): cash_no_page, not cash_claimed
+FAIL case 6 (unpaid, 39.20): cash_claimed, not cash_not_paid
+PASS the copy paid is renamed to its new amount
+PASS 39.59 brought to 39.30 or less before its payment
+PASS 38.87: INR 50 made up with the claim
+PASS 685.18: its gift claimed, renamed, nothing played
 PASS UPI-BY only where UPI-VIP is not offered
-FAIL the other page shared as its QR
-PASS UPI-BY once
-FAIL a QR shown 0 times, not 4
-INFO paid by the stand-in: 0
+PASS the other page shared as its QR
+FAIL a QR for four copies, none for the wrong amount or the fuller copy: 3 times, not 4
+INFO paid by the stand-in: 3
 
-results: stored (private), folder run-53099738167
+results: stored (private), folder run-53103236706

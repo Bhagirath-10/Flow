@@ -1,1 +1,1 @@
-deploy main: open-only automations (2 Jan)
+deploy main: applications for open-only automations (2 Jan)

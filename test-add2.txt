@@ -1,7 +1,7 @@
-run: https://github.com/Bhagirath-10/Flow/actions/runs/53106696461
-at: 2027-01-01T07:28:34Z  commit: a7cb6a118d78
+run: https://github.com/Bhagirath-10/Flow/actions/runs/53107966153
+at: 2027-01-01T07:41:06Z  commit: 508b2cbcbc28
 
-test custom: ended with FAIL lines
+test custom: done
 
 phone1:
 PASS install space.apk
@@ -15,7 +15,7 @@ PASS 39.59 is not played with play down off
 PASS 39.59 is not claimed either
 PASS UPI-BY, as chosen, where UPI-VIP is offered too
 PASS one QR only
-FAIL the page that refuses Back: the copy brought back all the same
+PASS the page that refuses Back: the copy brought back all the same
 INFO paid by the stand-in: 1
 
-results: stored (private), folder run-53106696461
+results: stored (private), folder run-53107966153

@@ -1,1 +1,1 @@
-deploy main: Add Cash in the access list (1 Jan)
+deploy main: open-only automations (2 Jan)

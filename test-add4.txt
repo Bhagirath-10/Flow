@@ -1,7 +1,7 @@
-run: https://github.com/Bhagirath-10/Flow/actions/runs/53122323990
-at: 2027-01-01T10:00:47Z  commit: d1f031e7b439
+run: https://github.com/Bhagirath-10/Flow/actions/runs/53122944804
+at: 2027-01-01T10:09:04Z  commit: dd3057657742
 
-test custom: ended with FAIL lines
+test custom: done
 
 phone1:
 PASS install space.apk
@@ -9,15 +9,21 @@ PASS install rummyhome.apk
 PASS install page.apk
 PASS install app.apk
 PASS p2-automations
-PASS p2b-its-chip
+PASS p2b-master-chip
 PASS p3-add-cash-page
 PASS nothing of Roulette on its page
 PASS p4-copies
 PASS p5-first
 PASS p6-second
 PASS p7-use
-FAIL p8-start
-FAIL what will be paid is not said
+PASS p8-start
+PASS what will be paid is said first
 PASS p9-go
+PASS case 1 (vip, 39.20): cash_added
+PASS case 2 (vip, 39.45): cash_added
+PASS the copy paid is renamed to its new amount
+PASS a QR for each copy
+PASS 39.45 brought to 39.30 or less before its payment
+INFO paid by the stand-in: 2
 
-results: stored (private), folder run-53122323990
+results: stored (private), folder run-53122944804

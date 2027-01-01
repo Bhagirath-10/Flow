@@ -1,9 +1,15 @@
-run: https://github.com/Bhagirath-10/Flow/actions/runs/53179165089
-at: 2027-01-01T18:21:42Z  commit: cafa448bb075
+run: https://github.com/Bhagirath-10/Flow/actions/runs/53179925110
+at: 2027-01-01T18:28:46Z  commit: f2243f77a091
 
 test custom: ended with FAIL lines
 
 phone1:
-FAIL another file than looked at before
+PASS the same file as looked at before
+PASS install space.apk
+PASS install app.apk
+PASS install link.apk
+PASS opened in TapFlow Space
+FAIL does not run by itself
+PASS it installed nothing else
 
-results: stored (private), folder run-53179165089
+results: stored (private), folder run-53179925110

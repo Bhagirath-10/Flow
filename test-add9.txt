@@ -1,0 +1,26 @@
+run: https://github.com/Bhagirath-10/Flow/actions/runs/53192755300
+at: 2027-01-01T20:17:46Z  commit: 0390eff32258
+
+test custom: ended with FAIL lines
+
+phone1:
+PASS install space.apk
+PASS install rummyhome.apk
+PASS install page.apk
+PASS install app.apk
+PASS start 1: passes the check on the phone
+FAIL start 1: new copies made: 0
+FAIL start 1: the copy did not open
+FAIL start 1: not closed
+FAIL start 1: it does not end
+PASS start 1: nothing tapped in the game
+PASS start 1: no crash
+PASS start 2: passes the check on the phone
+FAIL start 2: new copies made: 0
+FAIL start 2: the copy did not open
+FAIL start 2: not closed
+FAIL start 2: it does not end
+PASS start 2: nothing tapped in the game
+PASS start 2: no crash
+
+results: stored (private), folder run-53192755300

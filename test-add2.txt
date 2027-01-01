@@ -1,0 +1,20 @@
+run: https://github.com/Bhagirath-10/Flow/actions/runs/53101475550
+at: 2027-01-01T06:44:04Z  commit: 5dcfcb25fb40
+
+test custom: ended with FAIL lines
+
+phone1:
+PASS install space.apk
+PASS install rummyhome.apk
+PASS install page.apk
+PASS install app.apk
+PASS case 1 (vip, 39.59): cash_too_much
+FAIL case 2 (vip, 39.20): cash_check, not cash_added
+FAIL the copy paid is renamed to its new amount
+PASS 39.59 is not played with play down off
+PASS 39.59 is not claimed either
+PASS UPI-BY, as chosen, where UPI-VIP is offered too
+PASS one QR only
+INFO paid by the stand-in: 1
+
+results: stored (private), folder run-53101475550

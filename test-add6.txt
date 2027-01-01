@@ -1,0 +1,23 @@
+run: https://github.com/Bhagirath-10/Flow/actions/runs/53168461343
+at: 2027-01-01T16:53:20Z  commit: 55bc127d7b54
+
+test custom: done
+
+phone1:
+PASS install space.apk
+PASS install rummyhome.apk
+PASS install page.apk
+PASS install app.apk
+PASS the box's own place is set
+PASS case 1 (side, 39.20): cash_added
+PASS case 2 (side, 39.59): cash_added
+PASS the copy paid is renamed to its new amount
+PASS a QR for each copy
+PASS the amounts' page on its side is read
+PASS INR 30 was chosen on it: INR 11 is chosen
+PASS never another amount
+PASS the sideways payment page is held upright
+PASS the quit box closed by its X
+INFO paid by the stand-in: 2
+
+results: stored (private), folder run-53168461343

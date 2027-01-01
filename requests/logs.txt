@@ -1,4 +1,2 @@
-hours 48
-game teen_patti
-find Roulette
-label tpmroul
+hours 2
+label addcash

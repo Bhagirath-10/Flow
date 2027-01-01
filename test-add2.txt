@@ -1,5 +1,5 @@
-run: https://github.com/Bhagirath-10/Flow/actions/runs/53102640138
-at: 2027-01-01T06:56:52Z  commit: b1a6a18bc158
+run: https://github.com/Bhagirath-10/Flow/actions/runs/53106696461
+at: 2027-01-01T07:28:34Z  commit: a7cb6a118d78
 
 test custom: ended with FAIL lines
 
@@ -9,12 +9,13 @@ PASS install rummyhome.apk
 PASS install page.apk
 PASS install app.apk
 PASS case 1 (vip, 39.59): cash_too_much
-FAIL case 2 (vip, 39.20): cash_check, not cash_added
-FAIL the copy paid is renamed to its new amount
+PASS case 2 (stay, 39.20): cash_added
+PASS the copy paid is renamed to its new amount
 PASS 39.59 is not played with play down off
 PASS 39.59 is not claimed either
 PASS UPI-BY, as chosen, where UPI-VIP is offered too
 PASS one QR only
+FAIL the page that refuses Back: the copy brought back all the same
 INFO paid by the stand-in: 1
 
-results: stored (private), folder run-53102640138
+results: stored (private), folder run-53106696461

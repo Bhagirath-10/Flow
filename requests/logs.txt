@@ -1,2 +1,2 @@
-hours 1
-label addcash10
+hours 2
+label open1

@@ -1,7 +1,7 @@
-run: https://github.com/Bhagirath-10/Flow/actions/runs/53168494306
-at: 2027-01-01T16:55:02Z  commit: 1291bcec4b04
+run: https://github.com/Bhagirath-10/Flow/actions/runs/53170222004
+at: 2027-01-01T17:09:12Z  commit: c92c514e60b8
 
-test custom: ended with FAIL lines
+test custom: done
 
 phone1:
 PASS install space.apk
@@ -10,13 +10,13 @@ PASS install page.apk
 PASS install app.apk
 PASS case 1 (by, 39.25): cash_no_page
 PASS case 2 (vip, 39.45): cash_added
-FAIL case 3 (vip, 39.20): balance_not_read, not cash_added
+PASS case 3 (vip, 39.20): cash_added
 PASS the copy paid is renamed to its new amount
 PASS UPI-VIP only: nothing else is paid with
 PASS no UPI-BY
 PASS the lost open noticed, copy 2 back in front
 PASS the lobby covered while its wallet is read, copy 3 back in front
-FAIL a QR for each of the two: 1 times, not 2
-INFO paid by the stand-in: 1
+PASS a QR for each of the two
+INFO paid by the stand-in: 2
 
-results: stored (private), folder run-53168494306
+results: stored (private), folder run-53170222004

@@ -1,0 +1,26 @@
+run: https://github.com/Bhagirath-10/Flow/actions/runs/53101498716
+at: 2027-01-01T06:49:06Z  commit: d6ef8fd31851
+
+test custom: ended with FAIL lines
+
+phone1:
+PASS install space.apk
+PASS install rummyhome.apk
+PASS install page.apk
+PASS install app.apk
+FAIL case 1 (vip, 39.59): cash_no_page, not cash_added
+FAIL case 2 (late, 38.87): cash_check, not cash_added
+FAIL case 3 (by, 39.25): cash_claimed, not cash_added
+FAIL case 4 (wrong, 39.10): cash_too_much, not cash_no_page
+FAIL case 5 (vip, 685.18): cash_too_much, not cash_claimed
+FAIL case 6 (unpaid, 39.20): cash_too_much, not cash_not_paid
+PASS the copy paid is renamed to its new amount
+FAIL 39.59 brought to 39.30 or less before its payment
+PASS 38.87: INR 50 made up with the claim
+FAIL 685.18: its gift claimed, renamed, nothing played
+FAIL UPI-BY only where UPI-VIP is not offered: 0 times, not 1
+FAIL the other page shared as its QR
+FAIL a QR for four copies, none for the wrong amount or the fuller copy: 1 times, not 4
+INFO paid by the stand-in: 1
+
+results: stored (private), folder run-53101498716

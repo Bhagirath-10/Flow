@@ -1,5 +1,5 @@
-run: https://github.com/Bhagirath-10/Flow/actions/runs/53183043398
-at: 2027-01-01T19:00:56Z  commit: 6624304ace03
+run: https://github.com/Bhagirath-10/Flow/actions/runs/53194429180
+at: 2027-01-01T20:30:54Z  commit: f82b2a49798a
 
 test custom: ended with FAIL lines
 
@@ -9,18 +9,18 @@ PASS install rummyhome.apk
 PASS install page.apk
 PASS install app.apk
 PASS p2-automations
-FAIL p3-page
+PASS p3-page
 PASS nothing of Add Cash on its page
-FAIL p4-app
-FAIL p5-the-app
-FAIL the copies listed
-FAIL p6-all
-FAIL p7-stay
-FAIL p8-20s
+PASS p4-app
+PASS p5-the-app
+PASS the copy never opened is not listed
+PASS p6-all
+PASS p7-stay
+PASS p8-20s
 PASS p9-start
-FAIL p10-go
-FAIL the order of the copies
-FAIL its end is not said
+PASS p10-go
+PASS 3 copies, each closed before the next opens, then it ends
+PASS its end is said
 PASS no copy runs after it
 PASS nothing tapped in the copies
 PASS q1-start
@@ -30,4 +30,4 @@ FAIL Stop
 PASS no copy runs after Stop
 PASS no crash
 
-results: stored (private), folder run-53183043398
+results: stored (private), folder run-53194429180

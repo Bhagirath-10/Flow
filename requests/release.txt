@@ -1,5 +1,5 @@
 app tapflow
-ref dd14504e1b4174a06c513ff3411f47bf2473c3d2
-version 2.3.5 20305
+ref 11743b3b9c866b44654c9370ea976e95dae2e7df
+version 2.3.6 20306
 from server
 to test

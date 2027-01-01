@@ -1,5 +1,5 @@
-run: https://github.com/Bhagirath-10/Flow/actions/runs/53173985565
-at: 2027-01-01T17:42:12Z  commit: 7e3258caf0b7
+run: https://github.com/Bhagirath-10/Flow/actions/runs/53178116050
+at: 2027-01-01T18:17:31Z  commit: fc0ec3b7538c
 
 test custom: done
 
@@ -16,6 +16,8 @@ PASS p4-copies
 PASS p5-first
 PASS p6-second
 PASS p7-use
+PASS p7b-at-a-time
+PASS p7c-two
 PASS p8-start
 PASS what will be paid is said first
 PASS p9-go
@@ -23,7 +25,8 @@ PASS case 1 (vip, 39.20): cash_added
 PASS case 2 (vip, 39.45): cash_added
 PASS the copy paid is renamed to its new amount
 PASS a QR for each copy
+PASS the copies at a time chosen on the page are played
 PASS 39.45 brought to 39.29 or less before its payment
 INFO paid by the stand-in: 2
 
-results: stored (private), folder run-53173985565
+results: stored (private), folder run-53178116050

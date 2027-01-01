@@ -1,5 +1,5 @@
-run: https://github.com/Bhagirath-10/Flow/actions/runs/53111198304
-at: 2027-01-01T08:15:46Z  commit: df4b68db1bb1
+run: https://github.com/Bhagirath-10/Flow/actions/runs/53161964348
+at: 2027-01-01T15:59:52Z  commit: ad3b24573d31
 
 test custom: done
 
@@ -10,12 +10,15 @@ PASS install page.apk
 PASS install app.apk
 PASS case 1 (vip, 39.59): cash_too_much
 PASS case 2 (stay, 39.20): cash_added
+PASS case 3 (odd, 39.15): cash_added
 PASS the copy paid is renamed to its new amount
 PASS 39.59 is not played with play down off
 PASS 39.59 is not claimed either
 PASS UPI-BY, as chosen, where UPI-VIP is offered too
-PASS one QR only
+PASS a QR for each of the two
+PASS ₹11 not read and ₹100 chosen on the page: ₹11 by its place
+PASS never another amount
 PASS the page that refuses Back: the copy brought back all the same
-INFO paid by the stand-in: 1
+INFO paid by the stand-in: 2
 
-results: stored (private), folder run-53111198304
+results: stored (private), folder run-53161964348

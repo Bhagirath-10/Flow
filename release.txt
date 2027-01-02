@@ -1,11 +1,12 @@
-run: https://github.com/Bhagirath-10/Flow/actions/runs/53247126781
-at: 2027-01-02T04:24:27Z  commit: 4496228d6853
+run: https://github.com/Bhagirath-10/Flow/actions/runs/53265903848
+at: 2027-01-02T07:36:10Z  commit: af874d2c195b
 
-release space 1.3.8 (10308), to test: done
-source commit: 232d399c7696
-unit tests: 310 run, 0 failed
+release tapflow 2.3.9 (20309), to test: done
+source commit: 660c4fad0257
+screen tests' Android runtimes: fetched and checked
+unit tests: 1665 run, 0 failed
 build: done
-check: com.tapflow.space 1.3.8 (10308), signed with the app's key: OK
-sha256: 87f6c23098de054b9d15fa4276b60cb8a932588ae8a1d07bfcb2e8f25f59c2fe, 4688341 bytes
-published for the test phones only: test-space-v1.3.8 (TapFlow-Space-1.3.8.apk)
-link: https://github.com/Bhagirath-10/Flow/releases/download/test-space-v1.3.8/TapFlow-Space-1.3.8.apk
+check: com.tapflow.app 2.3.9 (20309), signed with the app's key: OK
+sha256: bfaf4acb6dac102aad4d1d8c39fe089a68976c8e67a3f9d5e97c2117634df60c, 25443027 bytes
+published for the test phones only: test-v2.3.9 (TapFlow-2.3.9.apk)
+link: https://github.com/Bhagirath-10/Flow/releases/download/test-v2.3.9/TapFlow-2.3.9.apk

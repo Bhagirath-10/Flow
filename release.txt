@@ -1,12 +1,4 @@
-run: https://github.com/Bhagirath-10/Flow/actions/runs/53242916632
-at: 2027-01-02T03:47:21Z  commit: 229a9cbc7c9e
+run: https://github.com/Bhagirath-10/Flow/actions/runs/53242932571
+at: 2027-01-02T03:47:47Z  commit: e0eb9cef803e
 
-release tapflow 2.3.8 (20308), to test: done
-source commit: c6a069fc85cd
-screen tests' Android runtimes: fetched and checked
-unit tests: 1660 run, 0 failed
-build: done
-check: com.tapflow.app 2.3.8 (20308), signed with the app's key: OK
-sha256: 6f671dda9cfd0cbf2727d763a777217b3fcd81a13980854a461e3d079ae36250, 25426443 bytes
-published for the test phones only: test-v2.3.8 (TapFlow-2.3.8.apk)
-link: https://github.com/Bhagirath-10/Flow/releases/download/test-v2.3.8/TapFlow-2.3.8.apk
+release space 1.3.7 (10307), to test: FAILED

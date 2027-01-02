@@ -9,7 +9,8 @@ name: release
 #   ref <branch or commit of the app's private code>
 #   version <name> <code>          e.g. version 2.3.2 20302 / version 1.3.2 10302
 #   min <code>                     (TapFlow Space only, optional) the lowest version still allowed (space-latest.json)
-#   from app | server              (TapFlow only, default app) server: a branch of the private server repository
+#   from app | server              (default app) server: a branch of the private server repository that holds the
+#                                  app's code (TapFlow: its android-app folder; TapFlow Space: the code at the top)
 #   to all | test                  (default all) test: a pre-release "test-v<name>" (TapFlow) or "test-space-v<name>"
 #                                  (TapFlow Space) that no phone is offered (the server and the apps read only
 #                                  "phone-v..." / "space-v..." and space-latest.json); installed by its link
@@ -52,7 +53,6 @@ jobs:
           case "$APP" in tapflow|space) ;; *) echo "::error::app must be tapflow or space"; exit 1;; esac
           case "${FROM:-app}" in app|server) ;; *) echo "::error::from must be app or server"; exit 1;; esac
           case "${TO:-all}" in all|test) ;; *) echo "::error::to must be all or test"; exit 1;; esac
-          [ "$APP" = tapflow ] || [ "${FROM:-app}" = app ] || { echo "::error::from is for TapFlow only"; exit 1; }
           echo "$REF" | grep -Eq '^[A-Za-z0-9._/-]{1,120}$' || { echo "::error::bad ref"; exit 1; }
           echo "$NAME" | grep -Eq '^[0-9]{1,2}\.[0-9]{1,2}\.[0-9]{1,2}$' || { echo "::error::bad version name"; exit 1; }
           IFS=. read -r A B C <<< "$NAME"
@@ -75,7 +75,7 @@ jobs:
       - name: Private repositories
         run: |
           set -euo pipefail
-          if [ "${{ steps.req.outputs.app }}" = tapflow ]; then .github/scripts/pick.sh "${{ steps.req.outputs.from == 'server' && 'SERVER_REPO' || 'APP_REPO' }}" SRC; else .github/scripts/pick.sh SPACE_REPO SRC; fi
+          if [ "${{ steps.req.outputs.app }}" = tapflow ]; then .github/scripts/pick.sh "${{ steps.req.outputs.from == 'server' && 'SERVER_REPO' || 'APP_REPO' }}" SRC; else .github/scripts/pick.sh "${{ steps.req.outputs.from == 'server' && 'SERVER_REPO' || 'SPACE_REPO' }}" SRC; fi
           # (A test release moves nothing to the archive.)
           [ "${{ steps.req.outputs.to }}" = test ] || .github/scripts/pick.sh ARCHIVE_REPO ARCHIVE write
           .github/scripts/pick.sh LOGS_REPO LOGS write || .github/scripts/pick.sh SERVER_REPO LOGS write

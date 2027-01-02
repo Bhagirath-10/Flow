@@ -1,5 +1,5 @@
-run: https://github.com/Bhagirath-10/Flow/actions/runs/53245095957
-at: 2027-01-02T04:05:23Z  commit: 7ed8eb95507d
+run: https://github.com/Bhagirath-10/Flow/actions/runs/53245960663
+at: 2027-01-02T04:15:21Z  commit: 566b72a6c9ce
 
 test custom: ended with FAIL lines
 
@@ -8,15 +8,17 @@ PASS install space.apk
 PASS install rummyhome.apk
 PASS install page.apk
 PASS install app.apk
-FAIL s1-add
-FAIL s2-app
-FAIL it does not ask how many
-FAIL s3-three
-FAIL s4-make
-FAIL 3 copies: ? of 3
-FAIL s6-add
-FAIL s7-app
-FAIL the number field is not there
+PASS s1-add
+PASS s2-app
+PASS it asks how many, one is set
+PASS s3-three
+PASS s4-make
+PASS 3 copies made in one go
+PASS s6-add
+PASS s7-app
+PASS 0 is not a count
+PASS s9-make
+FAIL 12 typed: ? of 15
 PASS no crash
 
-results: stored (private), folder run-53245095957
+results: stored (private), folder run-53245960663

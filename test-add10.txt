@@ -1,0 +1,22 @@
+run: https://github.com/Bhagirath-10/Flow/actions/runs/53242841092
+at: 2027-01-02T03:41:44Z  commit: 2875442d95ef
+
+test custom: ended with FAIL lines
+
+phone1:
+PASS install space.apk
+PASS install rummyhome.apk
+PASS install page.apk
+PASS install app.apk
+FAIL s1-add
+FAIL s2-app
+FAIL it does not ask how many
+FAIL s3-three
+FAIL s4-make
+FAIL 3 copies: ? of 3
+FAIL s6-add
+FAIL s7-app
+FAIL the number field is not there
+PASS no crash
+
+results: stored (private), folder run-53242841092

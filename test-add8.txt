@@ -1,5 +1,5 @@
-run: https://github.com/Bhagirath-10/Flow/actions/runs/53238214476
-at: 2027-01-02T02:58:30Z  commit: e1db1a5d8918
+run: https://github.com/Bhagirath-10/Flow/actions/runs/53242838039
+at: 2027-01-02T03:43:19Z  commit: c21888ad9329
 
 test custom: done
 
@@ -14,7 +14,8 @@ PASS nothing of Add Cash on its page
 PASS p4-app
 PASS p5-the-app
 PASS the copy never opened is not listed
-PASS p6-all
+PASS p6-range
+PASS p6b-use
 PASS p7-stay
 PASS p8-20s
 PASS p9-start
@@ -29,4 +30,4 @@ PASS Stop closes the open copy and opens no other
 PASS no copy runs after Stop
 PASS no crash
 
-results: stored (private), folder run-53238214476
+results: stored (private), folder run-53242838039

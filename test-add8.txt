@@ -1,7 +1,7 @@
-run: https://github.com/Bhagirath-10/Flow/actions/runs/53237174157
-at: 2027-01-02T02:49:14Z  commit: 2fd6650c98b3
+run: https://github.com/Bhagirath-10/Flow/actions/runs/53238214476
+at: 2027-01-02T02:58:30Z  commit: e1db1a5d8918
 
-test custom: ended with FAIL lines
+test custom: done
 
 phone1:
 PASS install space.apk
@@ -24,10 +24,9 @@ PASS its end is said
 PASS no copy runs after it
 PASS nothing tapped in the copies
 PASS q1-start
-FAIL q2-go
-FAIL q4-stop
-FAIL Stop
+PASS q2-go
+PASS Stop closes the open copy and opens no other
 PASS no copy runs after Stop
 PASS no crash
 
-results: stored (private), folder run-53237174157
+results: stored (private), folder run-53238214476

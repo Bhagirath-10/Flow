@@ -1,4 +1,33 @@
-run: https://github.com/Bhagirath-10/Flow/actions/runs/53237113949
-at: 2027-01-02T02:40:49Z  commit: f5bea4e98e73
+run: https://github.com/Bhagirath-10/Flow/actions/runs/53237174157
+at: 2027-01-02T02:49:14Z  commit: 2fd6650c98b3
 
-test: FAILED
+test custom: ended with FAIL lines
+
+phone1:
+PASS install space.apk
+PASS install rummyhome.apk
+PASS install page.apk
+PASS install app.apk
+PASS p2-automations
+PASS p3-page
+PASS nothing of Add Cash on its page
+PASS p4-app
+PASS p5-the-app
+PASS the copy never opened is not listed
+PASS p6-all
+PASS p7-stay
+PASS p8-20s
+PASS p9-start
+PASS p10-go
+PASS 3 copies, each closed before the next opens, then it ends
+PASS its end is said
+PASS no copy runs after it
+PASS nothing tapped in the copies
+PASS q1-start
+FAIL q2-go
+FAIL q4-stop
+FAIL Stop
+PASS no copy runs after Stop
+PASS no crash
+
+results: stored (private), folder run-53237174157

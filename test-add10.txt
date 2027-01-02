@@ -1,5 +1,5 @@
-run: https://github.com/Bhagirath-10/Flow/actions/runs/53243733206
-at: 2027-01-02T03:57:07Z  commit: 9f3d120df1b8
+run: https://github.com/Bhagirath-10/Flow/actions/runs/53245095957
+at: 2027-01-02T04:05:23Z  commit: 7ed8eb95507d
 
 test custom: ended with FAIL lines
 
@@ -16,9 +16,7 @@ FAIL s4-make
 FAIL 3 copies: ? of 3
 FAIL s6-add
 FAIL s7-app
-FAIL 0 typed
-FAIL s9-make
-FAIL 12 typed: ? of 15
+FAIL the number field is not there
 PASS no crash
 
-results: stored (private), folder run-53243733206
+results: stored (private), folder run-53245095957

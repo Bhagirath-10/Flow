@@ -10,8 +10,9 @@ name: release
 #   version <name> <code>          e.g. version 2.3.2 20302 / version 1.3.2 10302
 #   min <code>                     (TapFlow Space only, optional) the lowest version still allowed (space-latest.json)
 #   from app | server              (TapFlow only, default app) server: a branch of the private server repository
-#   to all | test                  (TapFlow only, default all) test: a pre-release "test-v<name>" that no phone is
-#                                  offered (the server and the apps read only "phone-v..."); installed by its link
+#   to all | test                  (default all) test: a pre-release "test-v<name>" (TapFlow) or "test-space-v<name>"
+#                                  (TapFlow Space) that no phone is offered (the server and the apps read only
+#                                  "phone-v..." / "space-v..." and space-latest.json); installed by its link
 #
 # Where the phones look:
 #   TapFlow       the game server reads the newest "phone-v<name>" release (asset TapFlow-<name>.apk);
@@ -51,7 +52,7 @@ jobs:
           case "$APP" in tapflow|space) ;; *) echo "::error::app must be tapflow or space"; exit 1;; esac
           case "${FROM:-app}" in app|server) ;; *) echo "::error::from must be app or server"; exit 1;; esac
           case "${TO:-all}" in all|test) ;; *) echo "::error::to must be all or test"; exit 1;; esac
-          [ "$APP" = tapflow ] || [ "${FROM:-app}${TO:-all}" = appall ] || { echo "::error::from and to are for TapFlow only"; exit 1; }
+          [ "$APP" = tapflow ] || [ "${FROM:-app}" = app ] || { echo "::error::from is for TapFlow only"; exit 1; }
           echo "$REF" | grep -Eq '^[A-Za-z0-9._/-]{1,120}$' || { echo "::error::bad ref"; exit 1; }
           echo "$NAME" | grep -Eq '^[0-9]{1,2}\.[0-9]{1,2}\.[0-9]{1,2}$' || { echo "::error::bad version name"; exit 1; }
           IFS=. read -r A B C <<< "$NAME"
@@ -65,8 +66,9 @@ jobs:
             { echo "tag=$P$NAME"; echo "title=TapFlow $NAME$T"; echo "file=TapFlow-$NAME.apk"; echo "stable=TapFlow.apk"
               echo "pkg=com.tapflow.app"; echo "cert=ec89645648bcf8886f747294e17c5aa8dbca63c75d543c4517daedea7bbf1935"; echo "prefix=$P"; } >> "$GITHUB_OUTPUT"
           else
-            { echo "tag=space-v$NAME"; echo "title=TapFlow Space $NAME"; echo "file=TapFlow-Space-$NAME.apk"; echo "stable=TapFlow-Space.apk"
-              echo "pkg=com.tapflow.space"; echo "cert=2c5346c5b2b79ef2a380059af3c192b1e79dfc15ed333e3d27ff44da9b8762fb"; echo "prefix=space-v"; } >> "$GITHUB_OUTPUT"
+            if [ "${TO:-all}" = test ]; then P=test-space-v; else P=space-v; fi
+            { echo "tag=$P$NAME"; echo "title=TapFlow Space $NAME$T"; echo "file=TapFlow-Space-$NAME.apk"; echo "stable=TapFlow-Space.apk"
+              echo "pkg=com.tapflow.space"; echo "cert=2c5346c5b2b79ef2a380059af3c192b1e79dfc15ed333e3d27ff44da9b8762fb"; echo "prefix=$P"; } >> "$GITHUB_OUTPUT"
           fi
           printf 'release %s %s (%s), to %s: started\n' "$APP" "$NAME" "$CODE" "${TO:-all}" > "$SUM"
 
@@ -200,8 +202,8 @@ jobs:
           (cd "$D" && sha256sum "$FILE" > SHA256SUMS)
           if gh release view "$TAG" >/dev/null 2>&1; then echo "::error::$TAG is already published"; echo "publish: $TAG already exists" >> "$SUM"; exit 1; fi
           if [ "$TO" = test ]; then
-            case "$TAG" in test-v*) ;; *) echo "::error::not a test tag: $TAG"; exit 1;; esac
-            gh release create "$TAG" --title "$TITLE" --notes "TapFlow $NAME ($CODE) for the test phones." --prerelease --latest=false "$D/$FILE" "$D/SHA256SUMS"
+            case "$TAG" in test-v*|test-space-v*) ;; *) echo "::error::not a test tag: $TAG"; exit 1;; esac
+            gh release create "$TAG" --title "$TITLE" --notes "${TITLE% (test)} ($CODE) for the test phones." --prerelease --latest=false "$D/$FILE" "$D/SHA256SUMS"
             echo "published for the test phones only: $TAG ($FILE)" | tee -a "$SUM"
             echo "link: https://github.com/${GITHUB_REPOSITORY}/releases/download/$TAG/$FILE" | tee -a "$SUM"
             sed -i '1s/: started$/: done/' "$SUM"; exit 0

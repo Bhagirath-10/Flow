@@ -1,7 +1,7 @@
-run: https://github.com/Bhagirath-10/Flow/actions/runs/53245960663
-at: 2027-01-02T04:15:21Z  commit: 566b72a6c9ce
+run: https://github.com/Bhagirath-10/Flow/actions/runs/53247079256
+at: 2027-01-02T04:21:17Z  commit: 2b69387abd3c
 
-test custom: ended with FAIL lines
+test custom: done
 
 phone1:
 PASS install space.apk
@@ -17,8 +17,8 @@ PASS 3 copies made in one go
 PASS s6-add
 PASS s7-app
 PASS 0 is not a count
-PASS s9-make
-FAIL 12 typed: ? of 15
+PASS Done on the keyboard makes them
+PASS 12 typed: 12 more copies
 PASS no crash
 
-results: stored (private), folder run-53245960663
+results: stored (private), folder run-53247079256
